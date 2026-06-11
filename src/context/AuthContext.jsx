@@ -24,6 +24,9 @@ const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     try {
       const { data } = await api.post("/auth/login", credentials);
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
       setUser(data.user);
       return { success: true, user: data.user };
     } catch (err) {
@@ -50,6 +53,7 @@ const AuthProvider = ({ children }) => {
     try {
       await api.post("/auth/logout");
     } finally {
+      localStorage.removeItem("token");
       setUser(null);
     }
   };
