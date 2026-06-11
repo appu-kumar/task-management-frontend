@@ -1,6 +1,7 @@
 # TaskFlow — Frontend
 
 #Login as Admin
+- email/password, try below for admin login
 - admin@test.com / admin123
 
 React single-page application for a full-stack task management system. Includes user task management, admin dashboard, role-based routing, and a Tailwind CSS UI.
